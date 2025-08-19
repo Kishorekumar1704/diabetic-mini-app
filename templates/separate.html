@@ -1,0 +1,29 @@
+<!-- mod/templates/separate.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>About This App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>About the Diabetes Prediction App</h1>
+        <p>This application uses a trained machine learning model to predict the likelihood of diabetes based on health parameters provided by the user.</p>
+        
+        <h2>Technologies Used</h2>
+        <ul>
+            <li>Python & Flask for backend</li>
+            <li>Machine Learning for prediction</li>
+            <li>Local LLM (Ollama) for explanation and suggestions</li>
+        </ul>
+
+        <h2>How to Use</h2>
+        <p>Enter your health details such as glucose level, BMI, age, etc., in the home page form, and the model will predict your diabetes risk. You can also ask questions about your report in the Q&A section.</p>
+
+        <a href="{{ url_for('home') }}">
+            <button type="button">← Back to Home</button>
+        </a>
+    </div>
+</body>
+</html>

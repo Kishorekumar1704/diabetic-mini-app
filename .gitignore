@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.log
+
+# Virtual environment folders
+.venv/
+env/
+venv/
+
+# Environment variable files (secrets)
+.env
+*.env
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Reports/artifacts
+*.pdf
+*.csv
+!normal_ranges.csv   # keep this CSV tracked
+
+# Flask
+instance/
+*.sqlite
+
+# Model files
+diabetes_model.pkl
+scaler.pkl

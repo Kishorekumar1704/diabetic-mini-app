@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Diabetes Prediction Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h1>Diabetes Risk Prediction</h1>
+    <p>Prediction: <strong>{{ 'High Risk' if prediction == 1 else 'Low Risk' }}</strong></p>
+    <p>Probability: <strong>{{ probability }}%</strong></p>
+
+    <h2>Clinical Parameter Summary</h2>
+    <table>
+        <tr>
+            <th>Feature</th>
+            <th>Your Value</th>
+            <th>Normal Range</th>
+        </tr>
+        {% for f in features %}
+        <tr>
+            <td>{{ f.name }}</td>
+            <td>{{ f.value }}</td>
+            <td>
+                {{ normal_ranges.loc[normal_ranges['Feature']==f.name,'Normal_Min'].values[0] }} -
+                {{ normal_ranges.loc[normal_ranges['Feature']==f.name,'Normal_Max'].values[0] }}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <h2>🧠 AI Assistant Explanation</h2>
+    <div id="ai_explanation">Loading explanation...</div>
+
+    <h2>💡 Lifestyle Suggestions</h2>
+    <div id="ai_lifestyle">Loading tips...</div>
+
+    <h2>❓ Ask About Your Report</h2>
+    <input type="text" id="user_question" placeholder="E.g., What is normal BMI?">
+    <button id="ask_btn">Ask</button>
+    <div id="answer_box"></div>
+
+    <a href="{{ url_for('home') }}">← Back to Home</a>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const features = {{ features | tojson }};
+    const prediction = {{ prediction }};
+    const probability = {{ probability }};
+
+    // Load short AI explanation asynchronously
+    fetch("/explain", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({features, prediction, probability})
+    })
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById("ai_explanation").innerText = data.explanation;
+        document.getElementById("ai_lifestyle").innerText = data.explanation;
+    })
+    .catch(err => {
+        document.getElementById("ai_explanation").innerText = "Error loading explanation";
+        document.getElementById("ai_lifestyle").innerText = "Error loading tips";
+    });
+
+    // Ask multiple concise questions
+    document.getElementById("ask_btn").addEventListener("click", () => {
+        const question = document.getElementById("user_question").value.trim();
+        if(!question) return;
+
+        fetch("/ask", {
+            method: "POST",
+            headers: {"Content-Type":"application/json"},
+            body: JSON.stringify({question})
+        })
+        .then(res => res.json())
+        .then(data => {
+            const ansBox = document.getElementById("answer_box");
+            const p = document.createElement("p");
+            p.innerText = "Answer: " + data.answer;
+            ansBox.appendChild(p);
+        })
+        .catch(err => console.log(err));
+
+        document.getElementById("user_question").value = "";
+    });
+});
+</script>
+</body>
+</html>

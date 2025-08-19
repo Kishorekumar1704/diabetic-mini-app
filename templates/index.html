@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Diabetes Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Diabetes Risk Prediction</h1>
+        <form action="/predict" method="POST">
+            <label for="Pregnancies">Pregnancies:</label>
+            <input type="number" name="Pregnancies" required>
+
+            <label for="Glucose">Glucose:</label>
+            <input type="number" name="Glucose" required>
+
+            <label for="BloodPressure">Blood Pressure:</label>
+            <input type="number" name="BloodPressure" required>
+
+            <label for="SkinThickness">Skin Thickness:</label>
+            <input type="number" name="SkinThickness" required>
+
+            <label for="Insulin">Insulin:</label>
+            <input type="number" name="Insulin" required>
+
+            <label for="BMI">BMI:</label>
+            <input type="number" name="BMI" step="0.1" required>
+
+            <label for="DiabetesPedigreeFunction">Diabetes Pedigree Function:</label>
+            <input type="number" name="DiabetesPedigreeFunction" step="0.01" required>
+
+            <label for="Age">Age:</label>
+            <input type="number" name="Age" required>
+
+            <button type="submit">Predict</button>
+        </form>
+
+        <div class="link-container">
+            <a href="{{ url_for('learn_more') }}">Learn more about this app</a>
+        </div>
+    </div>
+</body>
+</html>
